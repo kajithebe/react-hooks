@@ -1,10 +1,8 @@
 import useForm from '../hooks/formHooks';
-import {useAuthentication} from '../hooks/apiHooks';
-import {useNavigate} from 'react-router-dom';
+import {useUserContext} from '../hooks/contextHooks';
 
 const LoginForm = () => {
-  const {postLogin} = useAuthentication();
-  const navigate = useNavigate();
+  const {handleLogin} = useUserContext();
 
   const initValues = {
     username: '',
@@ -13,14 +11,7 @@ const LoginForm = () => {
 
   const doLogin = async (loginInputs) => {
     try {
-      console.log('Login inputs:', loginInputs);
-      const loginResult = await postLogin(loginInputs);
-      console.log('Login result:', loginResult);
-
-      if (loginResult.token) {
-        localStorage.setItem('token', loginResult.token);
-        navigate('/');
-      }
+      await handleLogin(loginInputs);
     } catch (error) {
       console.error('Login error:', error);
       alert('Login failed. Please check your credentials.');

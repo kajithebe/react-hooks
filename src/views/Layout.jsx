@@ -1,19 +1,32 @@
 import {useEffect} from 'react';
-import {useNavigate} from 'react-router-dom';
+import {Outlet, Link} from 'react-router-dom';
+import {useUserContext} from '../hooks/contextHooks';
 
-const Logout = () => {
-  const navigate = useNavigate();
+const Layout = () => {
+  const {user, handleAutoLogin} = useUserContext();
 
   useEffect(() => {
-    localStorage.removeItem('token');
-    navigate('/');
-  }, [navigate]);
+    handleAutoLogin();
+  }, []);
 
   return (
     <div>
-      <p>Logging out...</p>
+      <nav>
+        <h1>My React Hooks App</h1>
+        <Link to="/">Home</Link> |
+        {!user ? (
+          <Link to="/login">Login</Link>
+        ) : (
+          <>
+            <Link to="/profile">Profile</Link> |<Link to="/logout">Logout</Link>
+          </>
+        )}
+      </nav>
+      <main>
+        <Outlet />
+      </main>
     </div>
   );
 };
 
-export default Logout;
+export default Layout;

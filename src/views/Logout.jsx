@@ -1,8 +1,16 @@
+import {useEffect} from 'react';
+import {useUserContext} from '../hooks/contextHooks';
+
 const Logout = () => {
+  const {handleLogout} = useUserContext();
+
+  useEffect(() => {
+    handleLogout();
+  }, []);
+
   return (
     <div>
-      <h2>Logout Page</h2>
-      <p>Logout functionality will go here</p>
+      <p>Logging out...</p>
     </div>
   );
 };
