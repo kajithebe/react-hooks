@@ -5,6 +5,7 @@ import Home from './views/Home';
 import Login from './views/Login';
 import Logout from './views/Logout';
 import Profile from './views/Profile';
+import Upload from './views/Upload';
 import Layout from './views/Layout';
 
 function App() {
@@ -21,6 +22,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <Profile />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="upload"
+              element={
+                <ProtectedRoute>
+                  <Upload />
                 </ProtectedRoute>
               }
             />
